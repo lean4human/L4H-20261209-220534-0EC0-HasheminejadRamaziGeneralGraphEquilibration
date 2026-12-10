@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A graph with zero vertices admits no activation map out of the naturals. Isolated vertices and disconnected graphs are allowed.",
+      "clause": "network-and-roles",
+      "conclusion": "The eventual equilibrium guarantee applies separately to every permitted network and assignment of rules.",
+      "definitions": "Fin n labels vertices. Symmetric and Std.Irrefl give simple undirected adjacency. The Boolean rule map selects imitation where true.",
+      "dependencies": "The domain and adjacency use Fin, Symmetric and Std.Irrefl from the frozen Mathlib import.",
+      "hypotheses": "Each vertex has a fixed update rule and a payoff map from a pair of Boolean strategies to the reals.",
+      "nonvacuity": "A two-vertex graph with one edge admits either rule at each vertex and the schedule alternating between the vertices.",
+      "quantifiers": "The target ranges over all finite vertex counts, adjacency relations, rule assignments and payoff maps.",
+      "scope_and_credit": "Section 2 of Hasheminejad and Ramazi defines the finite undirected network. The arbitrary rule map includes mixed and homogeneous assignments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality between an off-diagonal maximum and diagonal minimum fails the hypothesis. Equality within the diagonal entries is permitted.",
+      "clause": "coordination-payoffs",
+      "conclusion": "The assertion applies to matrices satisfying the strict coordinating condition at every vertex.",
+      "definitions": "False stands for A and true stands for B. The acting strategy is the first argument of pay i. The pairs AA, AB, BA and BB give R_i, S_i, T_i and P_i respectively.",
+      "dependencies": "The clause uses the real order and min and max from Mathlib, and it shares the payoff argument order used in utility.",
+      "hypotheses": "The larger off-diagonal payoff is strictly below the smaller diagonal payoff, equivalent to equation (1) with the sides reversed.",
+      "nonvacuity": "Taking both diagonal entries equal to one and both off-diagonal entries equal to zero satisfies strict coordination.",
+      "quantifiers": "Every agent individually obeys the strict payoff inequality for the four entries of its own matrix.",
+      "scope_and_credit": "Equation (1) supplies strict coordination with the extra inequalities discussed in Remark 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum over an empty neighbor set is zero for either strategy of an isolated agent.",
+      "clause": "accumulated-utility",
+      "conclusion": "The sum returns the real accumulated utility that the two update rules compare.",
+      "definitions": "The filtered finite universe is the neighbor set. Each summand uses the payoff map of agent i at x i and x j in that order.",
+      "dependencies": "The computation uses finite sums, Finset.filter and classical decidability for adjacency.",
+      "hypotheses": "States assign a Boolean strategy to each vertex and the payoff map supplies a real number for each pair of strategies.",
+      "nonvacuity": "In a one-edge graph each endpoint has exactly one summand, the payoff entry selected by the two endpoint strategies.",
+      "quantifiers": "For each state and agent the sum ranges over every vertex adjacent to that agent.",
+      "scope_and_credit": "The accumulated-payoff formula is given immediately after (1), with the matrix row and column order preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If maximizers play both strategies, the agent keeps its strategy. The frozen rule also retains its strategy when the neighbor set is empty.",
+      "clause": "imitation",
+      "conclusion": "The imitation branch copies the maximizing strategy when every utility maximizer plays that same strategy.",
+      "definitions": "hasMaximizer uses the current state for all comparisons and requires its maximizing neighbor to play the candidate strategy.",
+      "dependencies": "The predicate compares the neighbors’ accumulated utilities and feeds both Boolean strategy tests in update.",
+      "hypotheses": "The rule assignment selects imitation, and the maximizing agent must be adjacent to the active agent.",
+      "nonvacuity": "An imitator with exactly one neighbor has a unique maximizing strategy, the one used by that neighbor.",
+      "quantifiers": "For each imitator and candidate strategy a witnessing neighbor must have utility at least that of every neighbor.",
+      "scope_and_credit": "Equation (2) defines imitation and the paragraph after (3) defines ties. The frozen model supplies the convention for isolated imitators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated best responder has two zero utility values. An isolated imitator has neither maximizing-neighbor witness. Both keep their strategy.",
+      "clause": "best-response-and-ties",
+      "conclusion": "The branch chooses the unique best response if one exists. With two maximizing strategies the active agent retains its strategy.",
+      "definitions": "Function.update forms the two candidate states by changing only the active coordinate. The two strict tests compare its own utility in those states.",
+      "dependencies": "The comparisons use the real order and utility on the states returned by Function.update.",
+      "hypotheses": "Best response requires the corresponding rule assignment. The two-strategy tie convention applies in either update rule.",
+      "nonvacuity": "A best responder with exactly one neighbor strictly prefers matching it by (1). For an isolated best responder the tie branch is reached.",
+      "quantifiers": "The best-response branch compares the two possible strategies for each active best responder.",
+      "scope_and_credit": "Equation (3) supplies the own-utility comparison. The paragraph immediately following it explicitly gives the tie convention for (2) and (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is the given initial state. A step may preserve the entire state when the active agent retains its strategy.",
+      "clause": "asynchronous-trajectory",
+      "conclusion": "The next state agrees with the current state in all coordinates except possibly the active coordinate.",
+      "definitions": "traj starts at the given initial state and applies step at the specified vertex using the state at the preceding time.",
+      "dependencies": "step uses Function.update with the selected rule, and traj iterates step by recursion on natural time.",
+      "hypotheses": "Each step selects exactly one vertex, whose payoff matrix and rule were fixed for the whole trajectory.",
+      "nonvacuity": "An alternating schedule on two vertices chooses exactly one active agent at each time.",
+      "quantifiers": "The activation map selects one vertex for every natural time. The recurrence applies at every successor time.",
+      "scope_and_credit": "Section 2 says a single agent active at time t updates its strategy at time t+1 and defines the activation sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The time witness may equal the threshold. A vertex occurring only finitely often fails the condition beyond its last occurrence.",
+      "clause": "persistent-activation",
+      "conclusion": "Each agent has arbitrarily late opportunities to update along every schedule covered by reachability.",
+      "definitions": "IsPersistent expresses unbounded occurrence times for every agent, equivalent to infinitely many occurrences on the naturals.",
+      "dependencies": "The definition uses the natural order and the same activation map that drives traj.",
+      "hypotheses": "The activation sequence is a map to the vertex set. The outer trajectory in the claim is subject to this persistence condition.",
+      "nonvacuity": "Periodic round-robin activation on a nonempty finite vertex set gives infinitely many activations of each vertex.",
+      "quantifiers": "For every vertex and every natural threshold t, there is a time u at or beyond t when that vertex is active.",
+      "scope_and_credit": "Section 2, page 3 explicitly specifies persistence for the open question that Section 4 revisits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at time zero is automatic. Testing time one on a constant schedule checks the step for its repeated vertex.",
+      "clause": "equilibrium",
+      "conclusion": "The candidate is invariant under every order of activations, including constant activation sequences.",
+      "definitions": "IsEquilibrium requires the entire trajectory state, with the candidate as its initial state, to equal that candidate at each time.",
+      "dependencies": "The predicate evaluates traj using the same step and update rules that drive the main trajectory.",
+      "hypotheses": "Adjacency, rule assignments and payoffs stay fixed while the activation map in the equilibrium test ranges freely.",
+      "nonvacuity": "A singleton best responder is in equilibrium in either strategy because both utilities are zero and each step retains that strategy.",
+      "quantifiers": "The equilibrium test universally quantifies over activation maps and natural times from the candidate state.",
+      "scope_and_credit": "The quantifiers over schedules and times come directly from the equilibrium definition on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is allowed if the initial state is in equilibrium. The general-graph question includes networks containing cycles.",
+      "clause": "general-graph-reachability",
+      "conclusion": "At some finite time the full state satisfies the universal-schedule equilibrium predicate from Section 2.",
+      "definitions": "The state fed to IsEquilibrium is the trajectory from the quantified initial state and schedule evaluated at the existential time.",
+      "dependencies": "The target uses seven local definitions over Mathlib. The fixed result is a separate dependency of the solution file.",
+      "hypotheses": "The graph is symmetric and irreflexive, all payoff matrices satisfy (1), and the schedule is persistent.",
+      "nonvacuity": "The fixed result instantiates all the premises with a four-vertex graph, both kinds of agent and a persistent schedule.",
+      "quantifiers": "For each permitted graph, rule assignment, payoff map, initial state and persistent activation sequence the target asserts existence of a natural time.",
+      "scope_and_credit": "Hasheminejad and Ramazi pose the general-graph question and prove the sparse-tree case. TrureTuring contributors supply the cited general-graph disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "641cb0939273e1a76d3a1cd41436193cbbd24ee86bade558b19b583aa769161e",
+  "repository": "lean4human/L4H-20261209-220534-0EC0-HasheminejadRamaziGeneralGraphEquilibration",
+  "reviewer_operation": "site-review-dkoxAQPSJ64CcFc9HJGJ0VWMSayw3ERy6RejtTTT210",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses match the finite graph, fixed rule assignment, strict payoff condition, utility, imitation, best response and ties, asynchronous trajectory, persistence, equilibrium and finite-time reachability to exact frozen manuscript and Lean text. Section 2 supplies the model and the arbitrary persistent schedule question. Section 4 supplies the general-graph scope. The isolated-imitator convention completes the update on empty neighbor sets. The paper supplies the sparse-tree result and TrureTuring supplies the later full disproof.",
+  "source_digest": "348aab65e4ef04d081afa431b78745b2675db5109dd92214e3a65688c4460a2d",
+  "target_id": "proposition"
+}

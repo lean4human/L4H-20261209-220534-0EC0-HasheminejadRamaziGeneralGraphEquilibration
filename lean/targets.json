@@ -24,6 +24,30 @@
           "value": "本题检验当一般图上同时存在模仿与最优反应时，所有个体的严格协调收益是否足以保证系统在任意持久异步激活下于有限时间达到均衡。"
         }
       },
+      "review": {
+        "boundary_cases": "An isolated agent retains its strategy. Equation (2) has an empty maximizing set for an isolated imitator, where the frozen convention supplies the update. With zero vertices there is no activation map. Time zero can witness equilibrium.",
+        "correspondence": {
+          "conclusion": "For each allowed input, some natural time on the specified trajectory is an equilibrium and remains fixed under every activation sequence from that state.",
+          "correspondence": "The decoded English and Chinese statements and assumptions and the frozen manuscript agree with the Lean definitions and quantifiers. The frozen convention makes the isolated-imitator update explicit.",
+          "definitions": "The source model defines two strategies, accumulated neighbor payoffs, asynchronous updates, imitation and best response, equilibrium and persistence. The target implements these definitions.",
+          "hypotheses": "The graph is finite, simple and undirected. Each agent has a fixed rule and a real payoff matrix with strict coordination. The schedule driving the trajectory is persistent.",
+          "reviewer": "site-review-dkoxAQPSJ64CcFc9HJGJ0VWMSayw3ERy6RejtTTT210",
+          "scope": "The target captures the general-graph question from the 2023 paper. Dense-tree equilibration and potential-function existence have their own source coordinates.",
+          "source_statement": "The last paragraph of Section 2 asks about arbitrary persistent activation. Section 4, page 8 specifies the general-graphs and dense-trees questions."
+        },
+        "dependencies": "The target imports Mathlib and defines the dynamics locally. The solution cites the fixed upstream disproof after identifying its claim with the frozen target.",
+        "domains": "Vertices are Fin n, strategies are Boolean with false for A, payoffs are real and times are natural numbers. The rule map accepts mixed and homogeneous assignments.",
+        "evidence": {
+          "audit_sha256": "33269db544d9f327eb80538894aa6e5f1aa2ccea3d5223744d32f3978e12ebce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "641cb0939273e1a76d3a1cd41436193cbbd24ee86bade558b19b583aa769161e"
+        },
+        "nonvacuity": "A round-robin schedule on a nonempty finite graph is persistent and strictly coordinating payoff assignments exist. The fixed counterexample has four vertices and both agent kinds.",
+        "preparer": "site-publication-a727784a312027fcf4e16d844769d92250ffbde3",
+        "reviewer": "site-review-dkoxAQPSJ64CcFc9HJGJ0VWMSayw3ERy6RejtTTT210",
+        "source_sha256": "348aab65e4ef04d081afa431b78745b2675db5109dd92214e3a65688c4460a2d",
+        "target_digest": "c8579ecf9fb7f02f3b265ad9ed1bc354bd8ddab6fc69837bdeae3e85492ba88e"
+      },
       "source": {
         "authors": [
           "Nazanin Hasheminejad",
@@ -35,7 +59,7 @@
         "revision": "a727784a312027fcf4e16d844769d92250ffbde3",
         "sha256": "348aab65e4ef04d081afa431b78745b2675db5109dd92214e3a65688c4460a2d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8579ecf9fb7f02f3b265ad9ed1bc354bd8ddab6fc69837bdeae3e85492ba88e"
     }
   }
